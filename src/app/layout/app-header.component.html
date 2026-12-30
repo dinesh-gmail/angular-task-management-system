@@ -1,0 +1,34 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/dashboard" aria-label="Taskflow dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">done</mat-icon>
+      </span>
+      <span>taskflow</span>
+    </a>
+
+    <nav class="primary-navigation" aria-label="Main navigation">
+      <a mat-button routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+        Overview
+      </a>
+      <a mat-button routerLink="/dashboard" fragment="my-tasks">My tasks</a>
+      <a mat-button routerLink="/dashboard" fragment="projects">Projects</a>
+      <a mat-button routerLink="/dashboard" fragment="calendar">Calendar</a>
+      <a mat-button routerLink="/enterprise" routerLinkActive="active-link">Enterprise</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="profile-chip">
+        <span class="profile-avatar">{{ initials() }}</span>
+        <span class="profile-details">
+          <span class="profile-name">{{ authService.user()?.fullName ?? 'User' }}</span>
+          <span class="profile-email">{{ authService.user()?.email }}</span>
+        </span>
+      </div>
+      <a class="logout-button" mat-button routerLink="/logout" aria-label="Log out">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">logout</mat-icon>
+        <span>Log out</span>
+      </a>
+    </div>
+  </div>
+</header>

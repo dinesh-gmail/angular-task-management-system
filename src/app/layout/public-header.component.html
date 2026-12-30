@@ -1,0 +1,18 @@
+<header class="public-header">
+  <div class="header-inner">
+    <a class="brand" [routerLink]="brandHref()" [attr.aria-label]="brandName() + ' home'">
+      <span class="brand-mark" aria-hidden="true">
+        <mat-icon fontSet="material-symbols-outlined">done</mat-icon>
+      </span>
+      <span>{{ brandName() }}</span>
+    </a>
+
+    <nav aria-label="Account navigation">
+      <a mat-button routerLink="/login">Login</a>
+      @if (authService.isAuthenticated()) {
+        <a mat-button routerLink="/logout">Log out</a>
+      }
+      <a class="signup-link" mat-flat-button routerLink="/signup">Sign up</a>
+    </nav>
+  </div>
+</header>

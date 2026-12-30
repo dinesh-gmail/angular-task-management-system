@@ -1,0 +1,334 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: #f3f7f8;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  color: #17384c;
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: #dcecf4;
+  color: #17384c;
+}
+
+app-auth .panel-glow-one {
+  top: -105px;
+  right: -78px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(220, 239, 247, 0.09);
+  border-radius: 50%;
+}
+
+app-auth .panel-glow-two {
+  top: -65px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(220, 239, 247, 0.08);
+  border-radius: 50%;
+}
+
+app-auth .preview-card {
+  margin: 28px 0 19px;
+  padding: 20px 21px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: 11px;
+  background: rgba(253, 254, 250, 0.97);
+  box-shadow: 0 15px 40px rgba(9, 28, 22, 0.2);
+  color: #344b58;
+}
+
+app-auth .preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+app-auth .preview-label {
+  margin: 0 0 5px;
+  color: #8299a5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+}
+
+app-dashboard .task-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  margin: 14px 0 2px;
+  padding: 12px;
+  border: 1px solid #e5eef2;
+  border-radius: 9px;
+  background: #f8fbfc;
+}
+
+app-dashboard .task-composer mat-form-field {
+  width: 100%;
+}
+
+app-dashboard .composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-top: 3px;
+}
+
+app-dashboard .composer-actions button {
+  min-width: 52px;
+  font-size: 10px;
+}
+
+app-dashboard .composer-actions .add-task-button {
+  background: #176f91;
+  color: #fff;
+}
+
+app-dashboard .empty-state {
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8ea1aa;
+  text-align: center;
+}
+
+app-dashboard .empty-state mat-icon {
+  color: #73a4b4;
+}
+
+app-dashboard .empty-state h3 {
+  margin: 10px 0 4px;
+  color: #47616e;
+  font-size: 12px;
+}
+
+app-dashboard .empty-state p {
+  margin: 0;
+  font-size: 10px;
+}
+
+app-dashboard .event-item {
+  display: grid;
+  grid-template-columns: 47px 7px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+app-dashboard .event-date {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #81949e;
+}
+
+app-dashboard .event-date strong {
+  color: #456170;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+app-dashboard .event-date span {
+  font-size: 8px;
+}
+
+app-dashboard .event-marker {
+  width: 6px;
+  height: 27px;
+  border-radius: 4px;
+}
+
+app-dashboard .event-marker.ocean {
+  background: #5b9db6;
+}
+
+app-dashboard .event-marker.lilac {
+  background: #a99bc7;
+}
+
+app-dashboard .event-item > div:last-child strong,
+app-dashboard .event-item > div:last-child small {
+  display: block;
+}
+
+app-dashboard .event-item > div:last-child strong {
+  color: #435c6a;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+app-dashboard .event-item > div:last-child small {
+  margin-top: 3px;
+  color: #99a8af;
+  font-size: 8px;
+}
+
+app-public-home .benefits {
+  padding: 55px 32px 65px;
+  border-top: 1px solid #e8eff2;
+  background: #fff;
+}
+
+app-public-home .benefits-heading {
+  text-align: center;
+}
+
+app-public-home .benefits-heading .eyebrow,
+app-public-home .closing-cta .eyebrow {
+  justify-content: center;
+}
+
+app-public-home .benefits-heading h2 {
+  margin: 12px 0 0;
+  color: #1b3d51;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 650;
+  letter-spacing: -1.1px;
+}
+
+app-public-home .benefit-grid {
+  display: grid;
+  width: min(1040px, 100%);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin: 35px auto 0;
+}
+
+app-public-home .benefit-card {
+  padding: 22px 21px;
+  border: 1px solid #e8eef1;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(35, 67, 82, 0.035);
+}
+
+app-public-home .benefit-icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border-radius: 10px;
+}
+
+app-public-home .benefit-icon mat-icon {
+  font-size: 19px;
+}
+
+app-public-home .icon-blue {
+  background: #e5f0f5;
+  color: #347e9a;
+}
+
+app-public-home .icon-aqua {
+  background: #e3f1f1;
+  color: #4c9298;
+}
+
+app-public-home .icon-lilac {
+  background: #efedf6;
+  color: #7f74a3;
+}
+
+app-public-home .benefit-card h3 {
+  margin: 16px 0 7px;
+  color: #345364;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+app-public-home .benefit-card p {
+  margin: 0;
+  color: #83959f;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+app-public-home .hero-proof {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 35px;
+}
+
+app-public-home .proof-avatars {
+  display: flex;
+  padding-left: 2px;
+}
+
+app-public-home .proof-avatars span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  margin-left: -3px;
+  border: 2px solid #f7fafb;
+  border-radius: 50%;
+  background: #dcecf2;
+  color: #356e83;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+app-public-home .proof-avatars span:nth-child(2) {
+  background: #f2e3d9;
+  color: #95684f;
+}
+
+app-public-home .proof-avatars span:nth-child(3) {
+  background: #e6e2f1;
+  color: #706794;
+}
+
+app-public-home .proof-avatars span:nth-child(4) {
+  background: #e8f0f2;
+  color: #69818b;
+}
+
+app-public-home .hero-proof p {
+  margin: 0;
+  color: #8598a2;
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  app-public-home .benefits {
+    padding: 45px 20px;
+  }
+
+  app-public-home .benefit-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-top: 25px;
+  }
+
+  app-public-home .benefit-card {
+    padding: 18px;
+  }
+
+  app-public-home .benefit-card h3 {
+    margin-top: 11px;
+  }
+}
+

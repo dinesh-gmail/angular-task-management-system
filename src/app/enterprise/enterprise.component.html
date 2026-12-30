@@ -1,0 +1,157 @@
+<div class="enterprise-shell">
+  <app-header></app-header>
+  <main class="enterprise-main">
+    <header class="enterprise-heading">
+      <div>
+        <p class="eyebrow">ENTERPRISE WORKSPACE</p>
+        <h1>Portfolio operations</h1>
+        <p>Capacity, delivery signals, and AI-assisted planning in one accessible workspace.</p>
+      </div>
+      <div class="live-status" [class.offline]="!streamConnected()">
+        <span></span>
+        Live stream · {{ liveMetric().utilization }}% utilization
+      </div>
+    </header>
+
+    <nav class="workspace-tabs" aria-label="Enterprise workspace sections">
+      <button type="button" [class.active]="activeTab() === 'allocation'" (click)="setTab('allocation')">Allocation grid</button>
+      <button type="button" [class.active]="activeTab() === 'charts'" (click)="setTab('charts')">Visual analytics</button>
+      <button type="button" [class.active]="activeTab() === 'copilot'" (click)="setTab('copilot')">AI copilot</button>
+    </nav>
+
+    @if (activeTab() === 'allocation') {
+      <section class="workspace-panel" aria-labelledby="allocation-heading">
+        <div class="panel-toolbar">
+          <div>
+            <p class="section-kicker">EDITABLE MATRIX</p>
+            <h2 id="allocation-heading">Team allocation</h2>
+          </div>
+          <label class="search-field">
+            <mat-icon fontSet="material-symbols-outlined">search</mat-icon>
+            <span class="sr-only">Search allocation rows</span>
+            <input [value]="search()" (input)="setSearch($any($event.target).value)" placeholder="Search team or role" />
+          </label>
+        </div>
+        <div class="grid-wrap">
+          <table class="allocation-grid">
+            <thead>
+              <tr><th class="pinned">Person</th><th>Role</th><th>Team</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th></tr>
+            </thead>
+            <tbody>
+              @for (row of pagedRows(); track trackByRow($index, row)) {
+                <tr>
+                  <th class="pinned" scope="row">{{ row.person }}</th>
+                  <td>{{ row.role }}</td>
+                  <td>{{ row.team }}</td>
+                  @for (month of ['jan', 'feb', 'mar', 'apr']; track month) {
+                    <td>
+                      <input
+                        class="allocation-input"
+                        [class]="allocationTone(allocationValue(row, month))"
+                        type="number"
+                        min="0"
+                        max="100"
+                        [value]="allocationValue(row, month)"
+                        [attr.aria-label]="row.person + ' ' + month + ' allocation'"
+                        (change)="updateAllocation(row.id, $any(month), $event)"
+                      />
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span>{{ filteredRows().length }} records · page {{ page() }} of {{ totalPages() }}</span>
+          <div>
+            <button mat-stroked-button type="button" [disabled]="page() === 1" (click)="changePage(-1)">Previous</button>
+            <button mat-stroked-button type="button" [disabled]="page() === totalPages()" (click)="changePage(1)">Next</button>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (activeTab() === 'charts') {
+      <section class="workspace-panel analytics-panel" aria-labelledby="analytics-heading">
+        <div class="panel-toolbar"><div><p class="section-kicker">CUSTOM SVG</p><h2 id="analytics-heading">Visual analytics</h2></div></div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>Capacity heatmap</h3>
+            <div class="heatmap" role="img" aria-label="Team capacity heatmap for January through April">
+              @for (value of [72,85,94,68,78,88,76,91,65,82,73,89]; track $index) {
+                <span [style.opacity]="0.45 + value / 180" [class.hot]="value >= 90" [attr.title]="value + '% allocated'">{{ value }}</span>
+              }
+            </div>
+            <div class="axis"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
+          </article>
+          <article class="chart-card">
+            <h3>Delivery timeline</h3>
+            <svg class="gantt" viewBox="0 0 540 190" role="img" aria-label="Gantt chart for portfolio initiatives">
+              <g stroke="#dfe9ed" stroke-width="1">
+                <line x1="120" y1="20" x2="120" y2="175"/><line x1="220" y1="20" x2="220" y2="175"/><line x1="320" y1="20" x2="320" y2="175"/><line x1="420" y1="20" x2="420" y2="175"/>
+              </g>
+              <text x="20" y="44">Platform core</text><rect x="120" y="28" width="240" height="18" rx="5" fill="#397f99"/>
+              <text x="20" y="89">Mobile refresh</text><rect x="210" y="73" width="190" height="18" rx="5" fill="#87afb8"/>
+              <text x="20" y="134">Design system</text><rect x="155" y="118" width="265" height="18" rx="5" fill="#8d82ad"/>
+              <text x="120" y="186">JAN</text><text x="220" y="186">FEB</text><text x="320" y="186">MAR</text><text x="420" y="186">APR</text>
+            </svg>
+          </article>
+        </div>
+        <article class="portfolio-chart">
+          <h3>Portfolio mix</h3>
+          <svg viewBox="0 0 240 240" role="img" aria-label="Hierarchical portfolio distribution">
+            <circle cx="120" cy="120" r="88" fill="none" stroke="#397f99" stroke-width="34" stroke-dasharray="215 338" transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="88" fill="none" stroke="#87afb8" stroke-width="34" stroke-dasharray="105 338" stroke-dashoffset="-215" transform="rotate(-90 120 120)"/>
+            <circle cx="120" cy="120" r="88" fill="none" stroke="#8d82ad" stroke-width="34" stroke-dasharray="71 338" stroke-dashoffset="-320" transform="rotate(-90 120 120)"/>
+            <text x="120" y="115" text-anchor="middle" class="donut-value">68%</text>
+            <text x="120" y="137" text-anchor="middle" class="donut-label">on track</text>
+          </svg>
+          <div class="portfolio-legend"><span><i class="platform"></i>Platform 62%</span><span><i class="product"></i>Product 28%</span><span><i class="design"></i>Design 10%</span></div>
+        </article>
+      </section>
+    }
+
+    @if (activeTab() === 'copilot') {
+      <section class="workspace-panel copilot-layout" aria-labelledby="copilot-heading">
+        <div class="copilot-copy">
+          <p class="section-kicker">GENAI WORKSPACE</p>
+          <h2 id="copilot-heading">Planning copilot</h2>
+          <p>Ask about capacity, risk, or stakeholder updates. Responses are streamed and include source pills.</p>
+        </div>
+        <div class="chat">
+          <div class="chat-history" aria-live="polite" aria-label="Chat history">
+            @for (message of messages(); track $index) {
+              <article class="message" [class.user]="message.role === 'user'">
+                <strong>{{ message.role === 'assistant' ? 'Copilot' : 'You' }}</strong>
+                @if (message.role === 'assistant') {
+                  <div class="rendered-markdown" [innerHTML]="markdown(message.text)"></div>
+                } @else {
+                  <p>{{ message.text }}</p>
+                }
+                @if (message.citations?.length) {
+                  <div class="citations">
+                    @for (citation of message.citations; track citation) {
+                      <button type="button" [title]="'Source: ' + citation">{{ citation }}</button>
+                    }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+          <form class="prompt-form" (submit)="sendPrompt(); $event.preventDefault()">
+            <label for="prompt">Ask about the portfolio</label>
+            <div>
+              <textarea id="prompt" [value]="prompt()" (input)="prompt.set($any($event.target).value)" rows="2" placeholder="Where should we rebalance capacity?"></textarea>
+              <button mat-flat-button type="submit" [disabled]="isStreaming() || !prompt().trim()">
+                <mat-icon fontSet="material-symbols-outlined">send</mat-icon>
+                Send
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    }
+  </main>
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.public-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(218, 231, 238, 0.8);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.header-inner {
+  display: flex;
+  width: min(1240px, calc(100% - 64px));
+  height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #17384c;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 10px;
+  background: #dcecf4;
+  color: #27799a;
+}
+
+.brand-mark mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a {
+  color: #526b79;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav .signup-link {
+  min-width: 90px;
+  height: 38px;
+  margin-left: 5px;
+  border-radius: 8px;
+  background: #176f91;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    width: calc(100% - 32px);
+    height: 66px;
+  }
+
+  nav {
+    gap: 0;
+  }
+
+  nav a {
+    padding: 0 7px;
+    font-size: 10px;
+  }
+
+  nav .signup-link {
+    min-width: 72px;
+    margin-left: 2px;
+  }
+}

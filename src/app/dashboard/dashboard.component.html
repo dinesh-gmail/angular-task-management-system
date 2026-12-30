@@ -1,0 +1,241 @@
+<div class="dashboard-shell">
+  <app-header></app-header>
+
+  <main class="dashboard-content">
+    <section class="welcome-row">
+      <div>
+        <p class="date-label">{{ dateLabel }}</p>
+        <h1>Good morning, {{ firstName() }} <span aria-hidden="true">☀</span></h1>
+        <p class="welcome-copy">Here’s a little snapshot of what’s moving today.</p>
+      </div>
+      <button
+        class="new-task-button"
+        mat-flat-button
+        type="button"
+        (click)="openAddTaskDialog()"
+      >
+        <mat-icon fontSet="material-symbols-outlined">add</mat-icon>
+        New task
+      </button>
+    </section>
+
+    <section class="stats-grid" aria-label="Task overview">
+      @for (stat of stats(); track stat.label) {
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon" [class]="stat.tone">
+              <mat-icon fontSet="material-symbols-outlined">{{ stat.icon }}</mat-icon>
+            </span>
+            <span class="stat-period">This week</span>
+          </div>
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+          <p>{{ stat.note }}</p>
+        </article>
+      }
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="panel task-panel" id="my-tasks" aria-labelledby="tasks-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">YOUR WORKSPACE</p>
+            <h2 id="tasks-heading">My tasks</h2>
+          </div>
+          <button mat-button class="more-button" type="button" aria-label="More task options">
+            <mat-icon fontSet="material-symbols-outlined">more_horiz</mat-icon>
+          </button>
+        </div>
+
+        <div class="task-toolbar">
+          <div class="task-filters" aria-label="Filter tasks">
+            <button type="button" [class.selected]="taskFilter() === 'all'" (click)="setFilter('all')">
+              All tasks
+            </button>
+            <button type="button" [class.selected]="taskFilter() === 'today'" (click)="setFilter('today')">
+              Today
+            </button>
+            <button
+              type="button"
+              [class.selected]="taskFilter() === 'completed'"
+              (click)="setFilter('completed')"
+            >
+              Completed
+            </button>
+          </div>
+          <span class="task-count">{{ visibleTasks().length }} items</span>
+        </div>
+
+        <div class="task-table-wrap">
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th scope="col">Complete</th>
+                <th scope="col">Task</th>
+                <th scope="col">Project</th>
+                <th scope="col">Due</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Created by</th>
+                <th scope="col">Updated by</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (task of visibleTasks(); track task.id) {
+                <tr [class.completed-task]="task.completed">
+                  <td>
+                    <mat-checkbox
+                      [checked]="task.completed"
+                      [aria-label]="(task.completed ? 'Reopen ' : 'Complete ') + task.title"
+                      (change)="toggleTask(task.id)"
+                    ></mat-checkbox>
+                  </td>
+                  <td class="task-title-cell">{{ task.title }}</td>
+                  <td>
+                    <span class="project-dot" [class]="task.avatarTone"></span>
+                    {{ task.project }}
+                  </td>
+                  <td [class.overdue-text]="task.overdue && !task.completed">{{ task.due }}</td>
+                  <td>
+                    <span class="priority-pill" [class]="task.priority.toLowerCase()">
+                      {{ task.priority }}
+                    </span>
+                  </td>
+                  <td>{{ task.createdBy }}</td>
+                  <td>{{ task.updatedBy }}</td>
+                  <td>
+                    <button
+                      mat-icon-button
+                      type="button"
+                      [attr.aria-label]="'Edit ' + task.title"
+                      (click)="openEditTaskDialog(task.id)"
+                    >
+                      <mat-icon fontSet="material-symbols-outlined">edit</mat-icon>
+                    </button>
+                    <button
+                      mat-icon-button
+                      type="button"
+                      class="delete-task-button"
+                      [attr.aria-label]="'Delete ' + task.title"
+                      (click)="deleteTask(task.id)"
+                    >
+                      <mat-icon fontSet="material-symbols-outlined">delete</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="8" class="empty-state">
+                    <mat-icon fontSet="material-symbols-outlined">task_alt</mat-icon>
+                    <h3>Nothing on this list</h3>
+                    <p>Try another filter or add a new task.</p>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="task-pagination" aria-label="Task pagination">
+          <span>{{ pageRange() }} items</span>
+          <div>
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="currentPage() === 1"
+              (click)="previousPage()"
+            >
+              Previous
+            </button>
+            <span>Page {{ currentPage() }}</span>
+            <button
+              mat-stroked-button
+              type="button"
+              [disabled]="!hasNextPage()"
+              (click)="nextPage()"
+            >
+              Next
+            </button>
+          </div>
+        </nav>
+
+        <a class="view-all-link" routerLink="/dashboard" fragment="my-tasks">
+          View all tasks
+          <mat-icon fontSet="material-symbols-outlined">arrow_forward</mat-icon>
+        </a>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel focus-panel" aria-labelledby="focus-heading">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="section-kicker">A STEADY PACE</p>
+              <h2 id="focus-heading">Weekly focus</h2>
+            </div>
+            <button mat-button class="more-button" type="button" aria-label="More focus options">
+              <mat-icon fontSet="material-symbols-outlined">more_horiz</mat-icon>
+            </button>
+          </div>
+          <div class="focus-content">
+            <div class="focus-ring" role="img" aria-label="68 percent of weekly goals completed">
+              <div><strong>68%</strong><span>complete</span></div>
+            </div>
+            <div class="focus-copy">
+              <strong>Nice progress!</strong>
+              <p>You’ve completed 17 of 25 tasks this week.</p>
+              <div class="focus-legend"><span></span> 8 tasks to go</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel projects-panel" id="projects" aria-labelledby="projects-heading">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="section-kicker">KEEP THINGS MOVING</p>
+              <h2 id="projects-heading">Projects</h2>
+            </div>
+            <a class="text-link" routerLink="/dashboard" fragment="projects">View all</a>
+          </div>
+          <div class="project-list">
+            @for (project of projects; track project.name) {
+              <article class="project-item">
+                <div class="project-info">
+                  <span>{{ project.name }}</span>
+                  <strong>{{ project.progress }}%</strong>
+                </div>
+                <div class="project-progress" role="progressbar" [attr.aria-label]="project.name + ' progress'" [attr.aria-valuenow]="project.progress" aria-valuemin="0" aria-valuemax="100">
+                  <span [class]="project.tone" [style.width.%]="project.progress"></span>
+                </div>
+                <p>{{ project.detail }}</p>
+              </article>
+            }
+          </div>
+        </section>
+
+        <section class="panel calendar-panel" id="calendar" aria-labelledby="calendar-heading">
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="section-kicker">COMING UP</p>
+              <h2 id="calendar-heading">On your calendar</h2>
+            </div>
+            <mat-icon class="calendar-heading-icon" fontSet="material-symbols-outlined" aria-hidden="true">
+              calendar_month
+            </mat-icon>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><strong>10:30</strong><span>AM</span></div>
+            <span class="event-marker ocean"></span>
+            <div><strong>Product sync</strong><small>Design room · 30 min</small></div>
+          </div>
+          <div class="event-item">
+            <div class="event-date"><strong>02:00</strong><span>PM</span></div>
+            <span class="event-marker lilac"></span>
+            <div><strong>Sprint planning</strong><small>Online · 45 min</small></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

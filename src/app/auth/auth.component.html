@@ -1,0 +1,247 @@
+@let page = content();
+
+<app-public-header [brandHref]="page.brandHref" [brandName]="page.brandName"></app-public-header>
+
+<main class="page-shell">
+  <section
+    class="login-card"
+    [class.signup-card]="page.mode === 'sign-up'"
+    [attr.aria-label]="(page.mode === 'sign-up' ? 'Sign up to ' : 'Sign in to ') + page.brandName"
+  >
+    <div class="login-panel">
+      <div class="form-content">
+        <p class="eyebrow">{{ page.eyebrow }}</p>
+        <h1>{{ page.heading }}</h1>
+        <p class="form-intro">{{ page.description }}</p>
+
+        <form (submit)="onSubmit($event)" novalidate>
+          @if (page.mode === 'sign-up') {
+            <mat-form-field class="auth-field" appearance="outline">
+              <mat-label>{{ page.nameLabel }}</mat-label>
+              <mat-icon fontSet="material-symbols-outlined" matPrefix>person_outline</mat-icon>
+              <input
+                [id]="nameId"
+                [formField]="authForm.name"
+                [placeholder]="page.namePlaceholder"
+                autocomplete="name"
+                data-auth-field="name"
+                matInput
+                type="text"
+              />
+              @if ((attempted() || authForm.name().touched()) && authForm.name().invalid()) {
+                <mat-error>Please enter your name.</mat-error>
+              }
+            </mat-form-field>
+          }
+
+          <mat-form-field class="auth-field" appearance="outline">
+            <mat-label>{{ page.emailLabel }}</mat-label>
+            <mat-icon fontSet="material-symbols-outlined" matPrefix>mail_outline</mat-icon>
+            <input
+              [id]="emailId"
+              [formField]="authForm.email"
+              [placeholder]="page.emailPlaceholder"
+              autocomplete="email"
+              data-auth-field="email"
+              matInput
+              type="email"
+            />
+            @if ((attempted() || authForm.email().touched()) && authForm.email().invalid()) {
+              <mat-error>
+                @if (authForm.email().getError('required')) {
+                  Please enter your email address.
+                } @else {
+                  Enter a valid email address.
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <div class="password-label">
+            <label [for]="passwordId">{{ page.passwordLabel }}</label>
+            @if (page.mode === 'sign-in') {
+              <a [href]="page.forgotPasswordHref">{{ page.forgotPasswordLabel }}</a>
+            }
+          </div>
+          <mat-form-field class="auth-field" appearance="outline">
+            <mat-icon fontSet="material-symbols-outlined" matPrefix>lock_outline</mat-icon>
+            <input
+              [id]="passwordId"
+              [formField]="authForm.password"
+              [placeholder]="page.passwordPlaceholder"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              data-auth-field="password"
+              matInput
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="showPassword.update((visible) => !visible)"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-pressed]="showPassword()"
+            >
+              <mat-icon fontSet="material-symbols-outlined">{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            @if ((attempted() || authForm.password().touched()) && authForm.password().invalid()) {
+              <mat-error>Please enter your password.</mat-error>
+            }
+          </mat-form-field>
+
+          @if (page.mode === 'sign-up') {
+            <div class="password-label confirm-password-label">
+              <label [for]="confirmPasswordId">{{ page.confirmPasswordLabel }}</label>
+            </div>
+            <mat-form-field class="auth-field" appearance="outline">
+              <mat-icon fontSet="material-symbols-outlined" matPrefix>lock_outline</mat-icon>
+              <input
+                [id]="confirmPasswordId"
+                [formField]="authForm.confirmPassword"
+                [placeholder]="page.confirmPasswordPlaceholder"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                autocomplete="new-password"
+                data-auth-field="confirm-password"
+                matInput
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="showConfirmPassword.update((visible) => !visible)"
+                [attr.aria-label]="showConfirmPassword() ? 'Hide confirm password' : 'Show confirm password'"
+                [attr.aria-pressed]="showConfirmPassword()"
+              >
+                <mat-icon fontSet="material-symbols-outlined">
+                  {{ showConfirmPassword() ? 'visibility_off' : 'visibility' }}
+                </mat-icon>
+              </button>
+              @if (
+                (attempted() || authForm.confirmPassword().touched()) &&
+                authForm.confirmPassword().invalid()
+              ) {
+                <mat-error>
+                  @if (authForm.confirmPassword().getError('required')) {
+                    Please confirm your password.
+                  } @else {
+                    Passwords do not match.
+                  }
+                </mat-error>
+              }
+            </mat-form-field>
+            <mat-checkbox class="remember-option" [formField]="authForm.acceptTerms">
+              {{ page.acceptTermsLabel }}
+            </mat-checkbox>
+          } @else {
+            <mat-checkbox class="remember-option" [formField]="authForm.rememberMe">
+              {{ page.rememberLabel }}
+            </mat-checkbox>
+          }
+
+          <button
+            class="submit-button"
+            [disabled]="submitting"
+            iconPosition="after"
+            mat-flat-button
+            type="submit"
+          >
+            {{ page.submitLabel }}
+            <mat-icon fontSet="material-symbols-outlined">arrow_forward</mat-icon>
+          </button>
+          @if (statusMessage) {
+            <p class="form-message" role="status">{{ statusMessage }}</p>
+          }
+        </form>
+
+        <p class="signup-prompt">
+          {{ page.switchPrompt }}
+          <a [routerLink]="page.switchHref">{{ page.switchLabel }}</a>
+        </p>
+      </div>
+
+      <p class="legal-note">
+        {{ page.copyright }}
+        <a [href]="page.privacyHref">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a [href]="page.termsHref">Terms</a>
+      </p>
+    </div>
+
+    <aside class="welcome-panel" [attr.aria-label]="page.brandName + ' workspace preview'">
+      <div class="panel-glow panel-glow-one"></div>
+      <div class="panel-glow panel-glow-two"></div>
+      <div class="panel-content">
+        <div class="panel-kicker"><span class="live-dot"></span>{{ page.panelEyebrow }}</div>
+        <h2>{{ page.panelHeading }}</h2>
+        <p class="panel-description">{{ page.panelDescription }}</p>
+
+        <div class="preview-card">
+            <div class="preview-header">
+              <div>
+                <p class="preview-label">{{ page.previewLabel }}</p>
+                <h3>{{ page.previewHeading }}</h3>
+              </div>
+              <span class="preview-menu" aria-hidden="true">•••</span>
+            </div>
+            @for (task of page.previewTasks; track task.title) {
+              <div class="task-row">
+                <span class="task-check" [class.task-check-done]="task.completed" aria-hidden="true">
+                  @if (task.completed) {
+                    <mat-icon fontSet="material-symbols-outlined">check</mat-icon>
+                  }
+                </span>
+                <span class="task-copy" [class.task-complete]="task.completed">
+                  {{ task.title }}
+                  @if (task.detail) {
+                    <span class="task-time">{{ task.detail }}</span>
+                  }
+                </span>
+                <span
+                  class="task-avatar"
+                  [class.avatar-peach]="task.avatarTone === 'peach'"
+                  [class.avatar-lilac]="task.avatarTone === 'lilac'"
+                  [class.avatar-mint]="task.avatarTone === 'mint'"
+                >
+                  {{ task.assignee }}
+                </span>
+              </div>
+            }
+            <div class="progress-block">
+              <div class="progress-copy">
+                <span>{{ page.progressLabel }}</span>
+                <strong>{{ progressValue }}%</strong>
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                [attr.aria-label]="page.progressLabel"
+                [attr.aria-valuenow]="progressValue"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <span [style.width.%]="progressValue"></span>
+              </div>
+            </div>
+        </div>
+
+        <div class="testimonial">
+          <div class="rating" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>{{ page.testimonial }}</p>
+          <div class="testimonial-author">
+            <span class="author-avatar">{{ page.testimonialAuthor.charAt(0) }}</span>
+            <span>
+              <strong>{{ page.testimonialAuthor }}</strong>
+              <small>{{ page.testimonialRole }}</small>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <span>{{ page.panelFooter }}</span>
+        <span>{{ page.panelPage }}</span>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<app-footer></app-footer>

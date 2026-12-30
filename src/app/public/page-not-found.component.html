@@ -1,0 +1,34 @@
+<div class="not-found-page">
+  <app-public-header></app-public-header>
+
+  <main class="not-found-main">
+    <section class="not-found-content" aria-labelledby="not-found-title">
+      <div class="not-found-art" aria-hidden="true">
+        <span class="art-orbit orbit-outer"></span>
+        <span class="art-orbit orbit-inner"></span>
+        <span class="error-code">404</span>
+        <span class="art-icon">
+          <mat-icon fontSet="material-symbols-outlined">search_off</mat-icon>
+        </span>
+        <span class="art-star star-one">✦</span>
+        <span class="art-star star-two">✦</span>
+      </div>
+
+      <p class="eyebrow">PAGE NOT FOUND</p>
+      <h1 id="not-found-title">Looks like this page took a detour.</h1>
+      <p class="description">
+        We couldn’t find the page you were looking for. It may have moved, or the link might be out
+        of date.
+      </p>
+      <div class="not-found-actions">
+        <a mat-flat-button routerLink="/">
+          <mat-icon fontSet="material-symbols-outlined">arrow_back</mat-icon>
+          Back to home
+        </a>
+        <a mat-button routerLink="/login">Go to login</a>
+      </div>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</div>
