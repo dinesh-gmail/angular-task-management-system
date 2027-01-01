@@ -27,7 +27,6 @@ export class App implements OnInit {
   }
 
   logout(): void {
-    window.sessionStorage.clear();
     this.oidcSecurityService.logoff();
     void this.router.navigateByUrl('/signup');
   }

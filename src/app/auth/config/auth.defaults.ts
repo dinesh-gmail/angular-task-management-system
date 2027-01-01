@@ -1,8 +1,8 @@
-import type { AuthPageContent } from '../models/auth.models';
+import type { AuthPageContent } from '../../models/auth.models';
 
 export const DEFAULT_AUTH_CONTENT: AuthPageContent = {
   mode: 'sign-in',
-  brandName: 'taskflow',
+  brandName: 'Dinesh Kumar Sahoo',
   brandHref: '/',
   eyebrow: 'WELCOME BACK',
   heading: 'Good to see you again.',
@@ -23,12 +23,13 @@ export const DEFAULT_AUTH_CONTENT: AuthPageContent = {
   switchPrompt: 'New around here?',
   switchLabel: 'Create an account',
   switchHref: '/signup',
-  copyright: '© 2026 Taskflow, Inc.',
+  copyright: '© 2026 Dinesh Kumar Sahoo',
   privacyHref: '#privacy',
   termsHref: '#terms',
   panelEyebrow: 'YOUR SPACE, IN SYNC',
   panelHeading: 'Make room for\ngreat work.',
-  panelDescription: 'A calmer way to keep your projects moving and your team in the loop.',
+  panelDescription:
+    'A calmer way to manage tasks, powered by Angular 22 and AWS serverless services that scale with demand.',
   previewLabel: 'YOUR WEEK AT A GLANCE',
   previewHeading: 'Today’s focus',
   previewTasks: [

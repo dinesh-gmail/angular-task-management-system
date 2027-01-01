@@ -1,15 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { appConfig } from '../app.config';
-import { COGNITO_IDENTITY_PROVIDER_CLIENT } from './auth.config';
-import { AUTH_SESSION_STORAGE_KEY, AuthService } from './auth.service';
+import { appConfig } from '../../app.config';
+import { COGNITO_IDENTITY_PROVIDER_CLIENT } from '../config/auth.config';
+import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
   let service: AuthService;
   let cognitoClient: { send: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
     cognitoClient = { send: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
@@ -26,11 +25,7 @@ describe('AuthService', () => {
     });
   });
 
-  afterEach(() => {
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
-  });
-
-  it('posts sign-in credentials and stores the token and user profile', async () => {
+  it('posts sign-in credentials and stores the token and user profile in global state', async () => {
     service = TestBed.inject(AuthService);
     const idToken = `header.${btoa(
       JSON.stringify({ email: 'alex@example.com', name: 'Alex Morgan' }),
@@ -59,11 +54,7 @@ describe('AuthService', () => {
     expect(service.accessToken()).toBe('test-token');
     expect(service.user()).toEqual({ fullName: 'Alex Morgan', email: 'alex@example.com' });
     expect(service.isAuthenticated()).toBe(true);
-    expect(JSON.parse(sessionStorage.getItem(AUTH_SESSION_STORAGE_KEY) ?? '{}')).toEqual({
-      accessToken: 'test-token',
-      idToken,
-      user: { fullName: 'Alex Morgan', email: 'alex@example.com' },
-    });
+    expect(service.idToken()).toBe(idToken);
   });
 
   it('answers a new-password challenge before accepting tokens', async () => {
@@ -147,38 +138,10 @@ describe('AuthService', () => {
     service = TestBed.inject(AuthService);
     service.accessToken.set('test-token');
     service.user.set({ fullName: 'Alex Morgan', email: 'alex@example.com' });
-    sessionStorage.setItem(
-      AUTH_SESSION_STORAGE_KEY,
-      JSON.stringify({
-        accessToken: 'test-token',
-        idToken: 'test-id-token',
-        user: { fullName: 'Alex Morgan', email: 'alex@example.com' },
-      }),
-    );
-
     service.signOut();
 
     expect(service.accessToken()).toBeNull();
     expect(service.user()).toBeNull();
     expect(service.isAuthenticated()).toBe(false);
-    expect(sessionStorage.getItem(AUTH_SESSION_STORAGE_KEY)).toBeNull();
-  });
-
-  it('restores a valid session from storage after service initialization', () => {
-    sessionStorage.setItem(
-      AUTH_SESSION_STORAGE_KEY,
-      JSON.stringify({
-        accessToken: 'persisted-token',
-        idToken: 'persisted-id-token',
-        user: { fullName: 'Alex Morgan', email: 'alex@example.com' },
-      }),
-    );
-
-    service = TestBed.inject(AuthService);
-
-    expect(service.accessToken()).toBe('persisted-token');
-    expect(service.idToken()).toBe('persisted-id-token');
-    expect(service.user()).toEqual({ fullName: 'Alex Morgan', email: 'alex@example.com' });
-    expect(service.isAuthenticated()).toBe(true);
   });
 });

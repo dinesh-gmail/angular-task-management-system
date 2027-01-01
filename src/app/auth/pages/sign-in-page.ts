@@ -2,10 +2,10 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { DEFAULT_AUTH_CONTENT } from './auth.defaults';
-import { AuthComponent } from './auth.component';
-import type { AuthSubmission } from '../models/auth.models';
-import { AuthService, getAuthErrorMessage } from './auth.service';
+import { DEFAULT_AUTH_CONTENT } from '../config/auth.defaults';
+import { AuthComponent } from '../components/auth.component';
+import type { AuthSubmission } from '../../models/auth.models';
+import { AuthService, getAuthErrorMessage } from '../services/auth.service';
 
 @Component({
   imports: [AuthComponent, FormsModule],

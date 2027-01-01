@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #f3f7f8;
+}
+
+.forms-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.architecture-card {
+  width: min(720px, 100%);
+  padding: 32px;
+  border: 1px solid #dbeaf0;
+  border-radius: 14px;
+  background: #fff;
+  color: #55737d;
+  box-shadow: 0 16px 44px rgba(35, 67, 82, 0.08);
+}
+
+.architecture-card h1 {
+  margin: 8px 0 14px;
+  color: #17384c;
+  font-size: 30px;
+}
+
+.architecture-card p {
+  line-height: 1.65;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #397f99;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}

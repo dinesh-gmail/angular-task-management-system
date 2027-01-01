@@ -8,7 +8,7 @@
   min-height: 100dvh;
   flex-direction: column;
   overflow: hidden;
-  background: #f7fafb;
+  background: #f9f7fc;
 }
 
 main {
@@ -16,14 +16,20 @@ main {
 }
 
 .hero {
+  position: relative;
   display: grid;
-  width: min(1240px, calc(100% - 64px));
+  width: 100%;
   min-height: 590px;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
   gap: 30px;
-  margin: 0 auto;
-  padding: 48px 0 56px;
+  overflow: hidden;
+  margin: 0;
+  padding: 48px max(32px, calc((100% - 1240px) / 2)) 56px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.24), transparent 25%),
+    linear-gradient(120deg, #168fbf 0%, #36add5 52%, #67cdf0 100%);
+  color: #fff;
 }
 
 .hero-copy {
@@ -37,7 +43,7 @@ main {
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #4387a0;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 1.4px;
@@ -47,13 +53,13 @@ main {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6bb5c3;
-  box-shadow: 0 0 0 4px rgba(107, 181, 195, 0.14);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
 }
 
 .hero h1 {
   margin: 21px 0 16px;
-  color: #14374c;
+  color: #fff;
   font-size: clamp(42px, 5vw, 61px);
   font-weight: 650;
   letter-spacing: -3.4px;
@@ -61,14 +67,14 @@ main {
 }
 
 .hero h1 em {
-  color: #3284a0;
+  color: #dff7ff;
   font-style: normal;
 }
 
 .hero-description {
   max-width: 430px;
   margin: 0;
-  color: #738995;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -90,16 +96,16 @@ main {
   gap: 8px;
   padding: 0 17px;
   border-radius: 8px;
-  background: #176f91;
-  box-shadow: 0 7px 17px rgba(23, 111, 145, 0.16);
-  color: #fff;
+  background: #fff;
+  box-shadow: 0 7px 17px rgba(48, 12, 96, 0.24);
+  color: #147da9;
   font-size: 11px;
   font-weight: 650;
   text-decoration: none;
 }
 
 .primary-action:hover {
-  background: #125c78;
+  background: #eefaff;
 }
 
 .primary-action mat-icon {
@@ -112,7 +118,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #557281;
+  color: #fff;
   font-size: 10px;
   font-weight: 650;
   text-decoration: none;
@@ -123,10 +129,10 @@ main {
   width: 29px;
   height: 29px;
   place-items: center;
-  border: 1px solid #d5e4ea;
+  border: 1px solid rgba(255, 255, 255, 0.48);
   border-radius: 50%;
-  background: #fff;
-  color: #4085a0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
 }
 
 .secondary-action mat-icon {
@@ -144,20 +150,38 @@ main {
   isolation: isolate;
 }
 
+.hero-art::after {
+  position: absolute;
+  z-index: -1;
+  width: 410px;
+  height: 410px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 38px rgba(255, 255, 255, 0.035),
+    0 0 0 76px rgba(255, 255, 255, 0.025);
+  content: "";
+  transform: rotate(-18deg);
+}
+
+.hero-art .art-sparkle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .hero-art::before {
   position: absolute;
   z-index: -2;
   width: 390px;
   height: 390px;
   border-radius: 50%;
-  background: radial-gradient(circle, #d7eaf0 0%, rgba(223, 239, 244, 0.5) 55%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, transparent 72%);
   content: "";
 }
 
 .art-orbit {
   position: absolute;
   z-index: -1;
-  border: 1px solid rgba(69, 139, 162, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 50%;
 }
 
@@ -470,18 +494,18 @@ main {
   padding: 28px 34px;
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 92% 10%, rgba(78, 149, 171, 0.25), transparent 35%),
-    linear-gradient(120deg, #153d52, #1d5b70);
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.24), transparent 25%),
+    linear-gradient(120deg, #168fbf 0%, #36add5 52%, #67cdf0 100%);
   color: #fff;
 }
 
 .closing-cta .eyebrow {
-  color: #b7d7e1;
+  color: #effbff;
 }
 
 .closing-cta h2 {
   margin: 9px 0 5px;
-  color: #f5fafb;
+  color: #fff;
   font-size: 21px;
   font-weight: 650;
   letter-spacing: -0.65px;
@@ -489,7 +513,7 @@ main {
 
 .closing-cta p:last-child {
   margin: 0;
-  color: #c1d9e1;
+  color: #effbff;
   font-size: 10px;
 }
 

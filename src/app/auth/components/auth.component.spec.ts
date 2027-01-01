@@ -2,8 +2,8 @@ import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
 import { TestBed } from '@angular/core/testing';
 import { MatCheckboxHarness } from '@angular/material/checkbox/testing';
 import { MatInputHarness } from '@angular/material/input/testing';
-import { appConfig } from '../app.config';
-import { DEFAULT_AUTH_CONTENT, SIGN_UP_AUTH_CONTENT } from './auth.defaults';
+import { appConfig } from '../../app.config';
+import { DEFAULT_AUTH_CONTENT, SIGN_UP_AUTH_CONTENT } from '../config/auth.defaults';
 import { AuthComponent } from './auth.component';
 
 describe('AuthComponent', () => {

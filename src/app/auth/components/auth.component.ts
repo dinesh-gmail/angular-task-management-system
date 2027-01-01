@@ -6,10 +6,10 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { AppFooterComponent } from '../layout/app-footer.component';
-import { PublicHeaderComponent } from '../layout/public-header.component';
-import { DEFAULT_AUTH_CONTENT } from './auth.defaults';
-import type { AuthPageContent, AuthSubmission } from '../models/auth.models';
+import { AppFooterComponent } from '../../layout/app-footer.component';
+import { PublicHeaderComponent } from '../../layout/public-header.component';
+import { DEFAULT_AUTH_CONTENT } from '../config/auth.defaults';
+import type { AuthPageContent, AuthSubmission } from '../../models/auth.models';
 
 @Component({
   imports: [

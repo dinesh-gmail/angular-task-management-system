@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { appConfig } from '../app.config';
-import { AUTH_API_BASE_URL } from './auth.config';
-import { AUTH_SESSION_STORAGE_KEY, AuthService } from './auth.service';
-import { TASK_API_BASE_URL } from '../dashboard/task-api.service';
+import { appConfig } from '../../app.config';
+import { AUTH_API_BASE_URL } from '../config/auth.config';
+import { AuthService } from './auth.service';
+import { TASK_API_BASE_URL } from '../../dashboard/task-api.service';
 
 describe('authInterceptor', () => {
   let httpTesting: HttpTestingController;
@@ -13,7 +13,6 @@ describe('authInterceptor', () => {
   let taskApiBaseUrl: string;
 
   beforeEach(() => {
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
     TestBed.configureTestingModule({
       providers: [
         ...appConfig.providers,
@@ -29,7 +28,6 @@ describe('authInterceptor', () => {
 
   afterEach(() => {
     httpTesting.verify();
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
   });
 
   it('adds the ID token to task API requests only', () => {

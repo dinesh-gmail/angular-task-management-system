@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { SIGN_UP_AUTH_CONTENT } from './auth.defaults';
-import { AuthComponent } from './auth.component';
-import type { AuthSubmission } from '../models/auth.models';
-import { AuthService, getAuthErrorMessage } from './auth.service';
+import { SIGN_UP_AUTH_CONTENT } from '../config/auth.defaults';
+import { AuthComponent } from '../components/auth.component';
+import type { AuthSubmission } from '../../models/auth.models';
+import { AuthService, getAuthErrorMessage } from '../services/auth.service';
 
 @Component({
   imports: [AuthComponent],

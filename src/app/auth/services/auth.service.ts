@@ -10,10 +10,8 @@ import {
 } from '@aws-sdk/client-cognito-identity-provider';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, from, map, Observable, throwError } from 'rxjs';
-import { AUTH_API_BASE_URL, COGNITO_CLIENT_ID, COGNITO_IDENTITY_PROVIDER_CLIENT } from './auth.config';
-import type { AuthUser, SignInRequest, SignUpRequest } from '../models/auth.models';
-
-export const AUTH_SESSION_STORAGE_KEY = 'taskflow.auth.session';
+import { AUTH_API_BASE_URL, COGNITO_CLIENT_ID, COGNITO_IDENTITY_PROVIDER_CLIENT } from '../config/auth.config';
+import type { AuthUser, SignInRequest, SignUpRequest } from '../../models/auth.models';
 
 interface AuthSession {
   accessToken: string;
@@ -32,10 +30,9 @@ interface PendingChallenge {
 export class AuthService {
   private readonly cognitoClient = inject(COGNITO_IDENTITY_PROVIDER_CLIENT);
   readonly apiBaseUrl = inject(AUTH_API_BASE_URL);
-  private readonly initialSession = this.readSession();
-  readonly accessToken = signal<string | null>(this.initialSession?.accessToken ?? null);
-  readonly idToken = signal<string | null>(this.initialSession?.idToken ?? null);
-  readonly user = signal<AuthUser | null>(this.initialSession?.user ?? null);
+  readonly accessToken = signal<string | null>(null);
+  readonly idToken = signal<string | null>(null);
+  readonly user = signal<AuthUser | null>(null);
   readonly challengeName = signal<string | null>(null);
   private pendingChallenge: PendingChallenge | null = null;
   readonly isAuthenticated = computed(() => Boolean(this.idToken() && this.user()));
@@ -125,7 +122,6 @@ export class AuthService {
   }
 
   signOut(): void {
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
     this.accessToken.set(null);
     this.idToken.set(null);
     this.user.set(null);
@@ -226,7 +222,6 @@ export class AuthService {
         email,
       },
     };
-    sessionStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(session));
     this.accessToken.set(session.accessToken);
     this.idToken.set(session.idToken);
     this.user.set(session.user);
@@ -245,56 +240,6 @@ export class AuthService {
     return JSON.parse(payload) as Record<string, unknown>;
   }
 
-  private readSession(): AuthSession | null {
-    const serialized = sessionStorage.getItem(AUTH_SESSION_STORAGE_KEY);
-    if (!serialized) {
-      return null;
-    }
-
-    try {
-      const session: unknown = JSON.parse(serialized);
-      if (
-        typeof session === 'object' &&
-        session !== null &&
-        'accessToken' in session &&
-        typeof session.accessToken === 'string' &&
-        session.accessToken.length > 0 &&
-        'idToken' in session &&
-        typeof session.idToken === 'string' &&
-        session.idToken.length > 0 &&
-        'user' in session &&
-        typeof session.user === 'object' &&
-        session.user !== null &&
-        'fullName' in session.user &&
-        typeof session.user.fullName === 'string' &&
-        'email' in session.user &&
-        typeof session.user.email === 'string'
-      ) {
-        return {
-          accessToken: session.accessToken,
-          idToken: session.idToken,
-          refreshToken:
-            'refreshToken' in session && typeof session.refreshToken === 'string'
-              ? session.refreshToken
-              : undefined,
-          user: {
-            id:
-              'id' in session.user && typeof session.user.id === 'string'
-                ? session.user.id
-                : undefined,
-            fullName: session.user.fullName,
-            email: session.user.email,
-          },
-        };
-      }
-    } catch {
-      sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
-      return null;
-    }
-
-    sessionStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
-    return null;
-  }
 }
 
 export function getAuthErrorMessage(error: unknown, action: string, apiBaseUrl: string): string {

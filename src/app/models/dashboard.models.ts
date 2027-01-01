@@ -3,6 +3,7 @@ export type TaskFilter = 'all' | 'today' | 'completed';
 
 export interface DashboardTask {
   id: string;
+  resource: import('./task-api.models').TaskApiModel;
   title: string;
   description?: string;
   status?: 'open' | 'in-progress' | 'done';

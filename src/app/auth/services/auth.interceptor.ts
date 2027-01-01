@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from './auth.service';
-import { TASK_API_BASE_URL } from '../dashboard/task-api.service';
+import { TASK_API_BASE_URL } from '../../dashboard/task-api.service';
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const authService = inject(AuthService);

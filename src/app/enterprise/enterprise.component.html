@@ -13,6 +13,14 @@
       </div>
     </header>
 
+    <aside class="enterprise-platform-note" aria-label="Serverless platform benefits">
+      <strong>Built for growth with Angular 22 and AWS serverless services.</strong>
+      Amazon S3 securely hosts static assets; CloudFront delivers the interface quickly worldwide; API Gateway and Lambda handle
+      requests efficiently; SAM supports repeatable deployments; and DynamoDB scales task data
+      automatically. Clients get lower operational overhead, while users get responsive,
+      available portfolio and task experiences.
+    </aside>
+
     <nav class="workspace-tabs" aria-label="Enterprise workspace sections">
       <button type="button" [class.active]="activeTab() === 'allocation'" (click)="setTab('allocation')">Allocation grid</button>
       <button type="button" [class.active]="activeTab() === 'charts'" (click)="setTab('charts')">Visual analytics</button>

@@ -7,7 +7,7 @@ import { MatButtonHarness } from '@angular/material/button/testing';
 import { MatSelectHarness } from '@angular/material/select/testing';
 import { provideRouter } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../auth/services/auth.service';
 import { TASK_API_BASE_URL, TaskApiService } from './task-api.service';
 import { of } from 'rxjs';
 import { vi } from 'vitest';

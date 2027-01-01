@@ -130,8 +130,8 @@
   width: 100%;
   height: 49px;
   border-radius: 8px;
-  background: #176f91;
-  box-shadow: 0 5px 12px rgba(23, 111, 145, 0.16);
+  background: linear-gradient(120deg, #168fbf 0%, #36add5 52%, #67cdf0 100%);
+  box-shadow: 0 5px 12px rgba(22, 143, 191, 0.24);
   color: #fff;
   font-size: 12px;
   font-weight: 650;
@@ -140,8 +140,8 @@
 
 .submit-button.mat-mdc-unelevated-button:hover {
   transform: translateY(-1px);
-  background: #125c78;
-  box-shadow: 0 7px 16px rgba(23, 111, 145, 0.22);
+  background: linear-gradient(120deg, #147fa9 0%, #2fa3ca 52%, #5fc3e7 100%);
+  box-shadow: 0 7px 16px rgba(22, 143, 191, 0.28);
 }
 
 a:focus-visible {
@@ -160,6 +160,14 @@ a:focus-visible {
   margin: 27px 0 0;
   color: #828e87;
   font-size: 11px;
+  text-align: center;
+}
+
+.platform-note {
+  margin: 14px 0 0;
+  color: #879690;
+  font-size: 9px;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -186,8 +194,8 @@ a:focus-visible {
   overflow: hidden;
   padding: 57px 57px 27px;
   background:
-    radial-gradient(ellipse at 90% 4%, rgba(68, 139, 162, 0.36), transparent 32%),
-    linear-gradient(150deg, #12384d 0%, #12384d 54%, #174e60 100%);
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.24), transparent 25%),
+    linear-gradient(120deg, #168fbf 0%, #36add5 52%, #67cdf0 100%);
   color: #fff;
 }
 
@@ -206,7 +214,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #bedbe4;
+  color: #effbff;
   font-size: 9px;
   font-weight: 650;
   letter-spacing: 1.25px;
@@ -216,13 +224,13 @@ a:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #83d2d7;
-  box-shadow: 0 0 10px rgba(131, 210, 215, 0.55);
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
 }
 
 .welcome-panel h2 {
   margin: 18px 0 9px;
-  color: #f2f8fa;
+  color: #fff;
   font-size: clamp(32px, 3.2vw, 40px);
   font-weight: 550;
   letter-spacing: -1.8px;
@@ -233,9 +241,105 @@ a:focus-visible {
 .panel-description {
   max-width: 320px;
   margin: 0;
-  color: #c1d9e1;
+  color: #effbff;
   font-size: 12px;
   line-height: 1.7;
+}
+
+.serverless-benefits-card {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid rgba(198, 226, 235, 0.28);
+  border-radius: 12px;
+  background: rgba(247, 251, 252, 0.96);
+  color: #4f6873;
+  box-shadow: 0 16px 40px rgba(3, 28, 42, 0.18);
+}
+
+.serverless-benefits-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.serverless-benefits-heading p {
+  margin: 0 0 3px;
+  color: #39819b;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.serverless-benefits-heading h3 {
+  margin: 0;
+  color: #234654;
+  font-size: 14px;
+  letter-spacing: -0.25px;
+}
+
+.serverless-tag {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: #dceff5;
+  color: #347991;
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.serverless-benefit-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.serverless-benefit-list article {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e1edf1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.serverless-benefit-list strong {
+  display: block;
+  color: #397f99;
+  font-size: 8px;
+}
+
+.serverless-benefit-list p {
+  margin: 3px 0 0;
+  color: #6f838d;
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+.serverless-saving {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 9px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: #eaf6f7;
+  color: #456b78;
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+.serverless-saving mat-icon {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  color: #39819b;
+  font-size: 14px;
+}
+
+.serverless-saving strong {
+  color: #2f6f84;
 }
 
 .preview-header h3 {

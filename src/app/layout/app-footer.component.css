@@ -4,7 +4,7 @@
 
 .site-footer {
   border-top: 1px solid #e6edf1;
-  background: #fff;
+  background: linear-gradient(180deg, #f7fcff 0%, #eef9fd 100%);
 }
 
 .footer-inner {
@@ -19,7 +19,7 @@
 }
 
 .footer-brand {
-  color: #2e6179;
+  color: #168fbf;
   font-size: 13px;
   font-weight: 750;
   letter-spacing: -0.4px;
@@ -38,7 +38,7 @@
 }
 
 .footer-inner nav a:hover {
-  color: #176f91;
+  color: #168fbf;
   text-decoration: underline;
 }
 

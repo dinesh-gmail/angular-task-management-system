@@ -8,7 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { AppFooterComponent } from '../layout/app-footer.component';
 import { AppHeaderComponent } from '../layout/app-header.component';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../auth/services/auth.service';
 import type {
   DashboardProject,
   DashboardTask,
@@ -50,6 +50,17 @@ export class DashboardComponent implements OnInit {
 
   protected readonly tasks = signal<DashboardTask[]>([]);
   protected readonly taskFilter = signal<TaskFilter>('all');
+  protected readonly resourceFields = computed(() => {
+    const fields = new Set<string>();
+    for (const task of this.tasks()) {
+      for (const key of Object.keys(task.resource)) {
+        if (key !== 'id' && key !== 'taskId') {
+          fields.add(key);
+        }
+      }
+    }
+    return [...fields];
+  });
   protected readonly pageSize = 20;
   protected readonly currentPage = signal(1);
   protected readonly nextToken = signal<string | undefined>(undefined);
@@ -147,6 +158,22 @@ export class DashboardComponent implements OnInit {
     this.pageTokens.set(tokens);
     this.currentPage.update((page) => page - 1);
     this.loadTasks(token);
+  }
+
+  protected displayResourceValue(value: unknown): string {
+    if (value === null || value === undefined || value === '') {
+      return 'Not provided';
+    }
+
+    if (typeof value === 'object') {
+      try {
+        return JSON.stringify(value);
+      } catch {
+        return String(value);
+      }
+    }
+
+    return String(value);
   }
 
   protected reloadFirstPage(): void {
@@ -277,6 +304,14 @@ export class DashboardComponent implements OnInit {
                 )
               : {
                   id: `task-${Date.now()}`,
+                  resource: {
+                    title: result.title,
+                    description: result.description,
+                    status: result.status,
+                    project: 'Personal',
+                    due: 'Today',
+                    priority: 'Medium',
+                  },
                   title: result.title,
                   project: 'Personal',
                   due: 'Today',
@@ -389,6 +424,7 @@ export class DashboardComponent implements OnInit {
           : undefined;
     return {
       id: task.id ?? task.taskId ?? `task-${index}`,
+      resource: task,
       title,
       description: typeof task.description === 'string' ? task.description : undefined,
       status,

@@ -19,6 +19,16 @@
   margin: 0 auto;
 }
 
+.serverless-strip {
+  padding: 5px 16px;
+  background: #eef7fa;
+  color: #55737d;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  text-align: center;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -36,8 +46,8 @@
   height: 31px;
   place-items: center;
   border-radius: 10px;
-  background: #dcecf4;
-  color: #27799a;
+  background: #dff4fb;
+  color: #168fbf;
 }
 
 .brand-mark mat-icon {
@@ -64,7 +74,7 @@ nav .signup-link {
   height: 38px;
   margin-left: 5px;
   border-radius: 8px;
-  background: #176f91;
+  background: #168fbf;
   color: #fff;
 }
 
@@ -86,5 +96,11 @@ nav .signup-link {
   nav .signup-link {
     min-width: 72px;
     margin-left: 2px;
+  }
+
+  .serverless-strip {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

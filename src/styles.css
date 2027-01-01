@@ -28,6 +28,197 @@ input {
   color: #17384c;
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Shared application styling */
+  app-dashboard .dashboard-shell,
+  app-enterprise .enterprise-shell,
+  app-auth .page-shell,
+  app-forms .forms-shell {
+    background:
+      radial-gradient(circle at 92% 4%, rgba(80, 192, 232, 0.16), transparent 28%),
+      linear-gradient(135deg, #f4fbfe 0%, #eef8fc 58%, #f9fcff 100%);
+  }
+
+  app-dashboard .stat-card,
+  app-dashboard .panel,
+  app-enterprise .panel,
+  app-forms .panel,
+  app-auth .login-card {
+    border-color: #d9eff7;
+    box-shadow: 0 8px 26px rgba(22, 143, 191, 0.07);
+  }
+
+  app-dashboard .new-task-button,
+  app-auth .submit-button.mat-mdc-unelevated-button {
+    background: #168fbf;
+    box-shadow: 0 6px 16px rgba(22, 143, 191, 0.22);
+  }
+
+  app-dashboard .new-task-button:hover,
+  app-auth .submit-button.mat-mdc-unelevated-button:hover {
+    background: #117ba7;
+  }
+
+  app-dashboard .stat-icon.ocean,
+  app-dashboard .brand-mark,
+  app-auth .brand-mark,
+  app-enterprise .brand-mark {
+    background: #dff4fb;
+    color: #168fbf;
+  }
+
+  app-dashboard .priority-pill,
+  app-dashboard .task-filters button.selected,
+  app-auth .eyebrow,
+  app-enterprise .section-kicker,
+  app-forms .section-kicker {
+    color: #168fbf;
+  }
+app-dashboard,
+app-auth,
+app-public-home,
+app-enterprise,
+app-forms,
+app-page-not-found {
+  animation: page-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+app-dashboard .stat-card,
+app-dashboard .panel,
+app-public-home .benefit-card,
+app-enterprise .panel,
+app-forms .panel {
+  animation: card-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+app-dashboard .stat-card:nth-child(2),
+app-public-home .benefit-card:nth-child(2) {
+  animation-delay: 65ms;
+}
+
+app-dashboard .stat-card:nth-child(3),
+app-public-home .benefit-card:nth-child(3) {
+  animation-delay: 130ms;
+}
+
+app-dashboard .stat-card:nth-child(4) {
+  animation-delay: 195ms;
+}
+
+app-dashboard .stat-card:hover,
+app-dashboard .panel:hover,
+app-public-home .benefit-card:hover,
+app-enterprise .panel:hover,
+app-forms .panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(36, 67, 82, 0.09);
+}
+
+app-dashboard .task-table tbody tr,
+app-dashboard .project-item,
+app-dashboard .event-item {
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+app-dashboard .task-table tbody tr:hover,
+app-dashboard .project-item:hover,
+app-dashboard .event-item:hover {
+  background: #f8fbfc;
+  transform: translateX(2px);
+}
+
+app-dashboard .new-task-button,
+app-auth .submit-button,
+app-public-home button,
+app-public-home a,
+app-header button,
+app-header a,
+app-public-header button,
+app-public-header a {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+app-dashboard .new-task-button:hover,
+app-auth .submit-button:hover,
+app-public-home button:hover,
+app-header button:hover,
+app-public-header button:hover {
+  transform: translateY(-2px);
+}
+
+app-dashboard .live-dot,
+app-auth .live-dot {
+  animation: soft-pulse 2.2s ease-in-out infinite;
+}
+
+.cdk-overlay-pane mat-dialog-container {
+  animation: dialog-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
 app-auth .panel-glow-one {
   top: -105px;
   right: -78px;
@@ -104,17 +295,19 @@ app-dashboard .composer-actions .add-task-button {
   color: #fff;
 }
 
-app-dashboard .empty-state {
-  display: flex;
+app-dashboard td.empty-state {
+  display: table-cell;
   min-height: 230px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  padding: 56px 24px;
   color: #8ea1aa;
   text-align: center;
 }
 
 app-dashboard .empty-state mat-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 10px;
   color: #73a4b4;
 }
 

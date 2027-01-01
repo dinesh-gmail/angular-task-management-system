@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { AUTH_API_BASE_URL } from './auth/auth.config';
-import { AuthService } from './auth/auth.service';
+import { AUTH_API_BASE_URL } from './auth/config/auth.config';
+import { AuthService } from './auth/services/auth.service';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
 import { appConfig } from './app.config';
@@ -49,7 +49,7 @@ describe('App', () => {
 
     expect(page?.querySelector('app-public-header')).toBeTruthy();
     expect(page?.querySelector('app-footer')).toBeTruthy();
-    expect(page?.querySelector('h1')?.textContent).toContain('best work');
+    expect(page?.querySelector('h1')?.textContent).toContain('serverless AWS');
     expect(page?.querySelector('app-public-header a[href="/login"]')?.textContent).toContain('Login');
     expect(page?.querySelector('app-public-header a[href="/logout"]')).toBeNull();
     expect(page?.querySelector('app-public-header a[href="/signup"]')?.textContent).toContain('Sign up');

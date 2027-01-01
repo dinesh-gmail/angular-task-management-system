@@ -157,6 +157,10 @@
           {{ page.switchPrompt }}
           <a [routerLink]="page.switchHref">{{ page.switchLabel }}</a>
         </p>
+        <p class="platform-note">
+          Angular 22 frontend · Amazon S3 hosting · AWS CloudFront delivery · API Gateway and Lambda APIs ·
+          SAM deployments · DynamoDB task storage
+        </p>
       </div>
 
       <p class="legal-note">
@@ -175,66 +179,51 @@
         <h2>{{ page.panelHeading }}</h2>
         <p class="panel-description">{{ page.panelDescription }}</p>
 
-        <div class="preview-card">
-            <div class="preview-header">
-              <div>
-                <p class="preview-label">{{ page.previewLabel }}</p>
-                <h3>{{ page.previewHeading }}</h3>
-              </div>
-              <span class="preview-menu" aria-hidden="true">•••</span>
+        <section class="serverless-benefits-card" aria-labelledby="serverless-benefits-heading">
+          <div class="serverless-benefits-heading">
+            <div>
+              <p>WHY THIS STACK</p>
+              <h3 id="serverless-benefits-heading">Less cost. Faster work. More scale.</h3>
             </div>
-            @for (task of page.previewTasks; track task.title) {
-              <div class="task-row">
-                <span class="task-check" [class.task-check-done]="task.completed" aria-hidden="true">
-                  @if (task.completed) {
-                    <mat-icon fontSet="material-symbols-outlined">check</mat-icon>
-                  }
-                </span>
-                <span class="task-copy" [class.task-complete]="task.completed">
-                  {{ task.title }}
-                  @if (task.detail) {
-                    <span class="task-time">{{ task.detail }}</span>
-                  }
-                </span>
-                <span
-                  class="task-avatar"
-                  [class.avatar-peach]="task.avatarTone === 'peach'"
-                  [class.avatar-lilac]="task.avatarTone === 'lilac'"
-                  [class.avatar-mint]="task.avatarTone === 'mint'"
-                >
-                  {{ task.assignee }}
-                </span>
-              </div>
-            }
-            <div class="progress-block">
-              <div class="progress-copy">
-                <span>{{ page.progressLabel }}</span>
-                <strong>{{ progressValue }}%</strong>
-              </div>
-              <div
-                class="progress-track"
-                role="progressbar"
-                [attr.aria-label]="page.progressLabel"
-                [attr.aria-valuenow]="progressValue"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <span [style.width.%]="progressValue"></span>
-              </div>
-            </div>
-        </div>
-
-        <div class="testimonial">
-          <div class="rating" aria-label="5 out of 5 stars">★★★★★</div>
-          <p>{{ page.testimonial }}</p>
-          <div class="testimonial-author">
-            <span class="author-avatar">{{ page.testimonialAuthor.charAt(0) }}</span>
-            <span>
-              <strong>{{ page.testimonialAuthor }}</strong>
-              <small>{{ page.testimonialRole }}</small>
-            </span>
+            <span class="serverless-tag">SERVERLESS</span>
           </div>
-        </div>
+          <div class="serverless-benefit-list">
+            <article>
+              <strong>Angular 22</strong>
+              <p>Fast, responsive forms and navigation reduce user waiting and support efficient work across desktop and mobile.</p>
+            </article>
+            <article>
+              <strong>AWS CloudFront</strong>
+              <p>Global edge delivery reduces latency and improves availability, so users receive pages quickly without costly regional servers.</p>
+            </article>
+            <article>
+              <strong>Amazon S3</strong>
+              <p>Durable, highly available static hosting serves Angular assets securely with no web servers to patch or maintain. Clients save infrastructure and operations costs while users receive reliable downloads.</p>
+            </article>
+            <article>
+              <strong>AWS API Gateway</strong>
+              <p>Secure, managed API routing removes custom gateway operations and provides controlled, reliable access for every task request.</p>
+            </article>
+            <article>
+              <strong>AWS Lambda</strong>
+              <p>Code runs only when requested, so clients avoid paying for idle servers. Automatic scaling handles busy periods without manual capacity planning.</p>
+            </article>
+            <article>
+              <strong>AWS SAM</strong>
+              <p>Serverless Application Model automates consistent deployments and infrastructure setup, saving engineering time and reducing release risk.</p>
+            </article>
+            <article>
+              <strong>Amazon DynamoDB</strong>
+              <p>Fully managed NoSQL storage scales automatically, provides low-latency task access, and removes database server patching and maintenance.</p>
+            </article>
+          </div>
+          <p class="serverless-saving">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">savings</mat-icon>
+            <span><strong>Real client value:</strong> less infrastructure to buy and maintain, fewer operations hours,
+            pay-for-use capacity, faster releases, and reliable growth—saving both time and money.</span>
+          </p>
+        </section>
+
       </div>
       <div class="panel-footer">
         <span>{{ page.panelFooter }}</span>

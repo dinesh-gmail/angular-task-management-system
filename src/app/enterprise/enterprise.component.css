@@ -5,6 +5,8 @@
 .eyebrow, .section-kicker { margin: 0 0 8px; color: #397f99; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }
 .enterprise-heading h1 { margin: 0; color: #17384c; font-size: 38px; letter-spacing: -1.5px; }
 .enterprise-heading p:last-child { margin: 8px 0 0; color: #718792; }
+.enterprise-platform-note { margin: -8px 0 24px; padding: 14px 16px; border: 1px solid #dbeaf0; border-radius: 10px; background: #eef7fa; color: #55737d; font-size: 11px; line-height: 1.55; }
+.enterprise-platform-note strong { display: block; margin-bottom: 4px; color: #2f667a; }
 .live-status { flex: none; padding: 9px 12px; border: 1px solid #d9e8ec; border-radius: 999px; background: #fff; color: #4d6875; font-size: 12px; }
 .live-status span { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #48a37a; box-shadow: 0 0 0 4px #dff3e9; }
 .workspace-tabs { display: flex; gap: 6px; margin-top: 34px; border-bottom: 1px solid #dfe8eb; }

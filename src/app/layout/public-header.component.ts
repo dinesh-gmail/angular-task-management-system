@@ -2,7 +2,7 @@ import { Component, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { AuthService } from '../auth/auth.service';
+import { AuthService } from '../auth/services/auth.service';
 
 @Component({
   imports: [MatButtonModule, MatIconModule, RouterLink],
@@ -12,6 +12,6 @@ import { AuthService } from '../auth/auth.service';
 })
 export class PublicHeaderComponent {
   protected readonly authService = inject(AuthService);
-  readonly brandName = input('taskflow');
+  readonly brandName = input('Dinesh Kumar Sahoo');
   readonly brandHref = input('/');
 }
